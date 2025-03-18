@@ -23,6 +23,10 @@ Om XR Interaction Toolkit 2.6.3 inte finns i Unity Registry-listan, klicka på p
 
 När du lägger till paketet kommer Unity att fråga om du vill aktivera det nya input-systemet. Tacka ja. Det kommer att innebära att Unity-editorn startas om.
 
+{% hint style="danger" %}
+**Om du får ett felmeddelande** om att "InputSystem" inte innehåller något som heter "actions" så behöver du manuellt uppgradera inputsystem-paketet. Gå till Package Manager, Unity Registry. Tryck på plusset, och "Add package by name". Skriv in "com.unity.inputsystem" som namn och "1.8.2" som version och tryck på "Add".
+{% endhint %}
+
 Du kan nu också få en varning om att "XR InteractionLayerMask Update Required". Den uppdateringen behöver du bara göra om du uppgraderar ett äldre VR-projekt, så du kan med gott samvete klicka "No Thanks".
 
 Under "XR Interaction Toolkit" finns flera "Samples". Lägg till (importera) **Starter Assets**. **XR Device Simulator** lägger du till [om du tänker utveckla utan tillgång till ett VR-headset](device-simulator.md).

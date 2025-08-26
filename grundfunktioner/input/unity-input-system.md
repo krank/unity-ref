@@ -1,12 +1,74 @@
-# Action-based Input System
+# Unity Input System
 
 Unity har ett nytt input-system. För att aktivera det, gå till [Package manager](../../andra-funktioner/package-manager.md) och lägg till **Input System** till projektet.
 
 (Vidare läsning: [Complete guide to the new system](https://gamedevbeginner.com/input-in-unity-made-easy-complete-guide-to-the-new-system))
 
 {% hint style="info" %}
-**Det enklaste sättet** att börja arbeta med det här systemet är via en [Player Input](action-based-input-system.md#player-input)-komponent.
+**Det enklaste sättet** att börja arbeta med det här systemet är via en [Player Input](unity-input-system.md#player-input)-komponent.
 {% endhint %}
+
+## Player Input
+
+PlayerInput är en [komponent](../../grundlaeggande-koncept/komponenter.md) som får kod att köras när spelaren trycker på knappar eller drar i spakar.
+
+<figure><img src="../../.gitbook/assets/image (31).png" alt=""><figcaption></figcaption></figure>
+
+Komponenten behöver en **Input Action Asset** för att fungera. Om det inte finns en, så kan man skapa den genom att klicka på "Create Actions…".
+
+En Input Action Asset innehåller kopplingar mellan specifika knapptryck (WASD, vänster analog spak) och en Action (t.ex. Move).
+
+{% hint style="info" %}
+**OBSERVERA!** När du lagt till en Input Action Asset, se till att välja Default Map! Ofta är det helt enkelt "Player" som ska vara default.
+{% endhint %}
+
+**Behavior** är det sätt Player Input-komponenten använder för att kommunicera med andra scripts. Send Messages är antagligen det enklaste.
+
+### Send Messages
+
+Om en scriptkomponent på samma spelobjekt som Player Input har metoder som är döpta på rätt sätt, så kommer de metoderna att anropas när spelaren trycker på knappar eller drar i analoga spakar. I en normal Input Action Asset finns till exempel en Action som heter Move. När spelaren trycker på, eller släpper upp, någon av knapparna eller spakarna som är knuten till denna Action, så körs OnMove-metoden om den finns.
+
+```csharp
+public class AvatarController : MonoBehaviour
+{
+  void OnMove()
+  {
+    print("Moving!");
+  }
+}
+```
+
+### Läsa av input-värden
+
+För att läsa av exakt vilket värde en knapp eller spak har, till exempel för förflyttning, så kan man lägga till en **InputValue**-parameter till de metoder som anropas av Send Message-systemet.
+
+Från ett InputValue-objekt kan man sedan få ut Vector2 eller float eller bool, beroende på vilken typ av data som skickas av motsvarande Action. Move har ofta en Vector2 som Action Type, till exempel.&#x20;
+
+```csharp
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class AvatarController : MonoBehaviour
+{
+
+  [SerializeField]
+  float speed = 2;
+
+  Vector2 movement = new Vector2();
+
+  void Update()
+  {
+    transform.Translate(movement * speed * Time.deltaTime);
+  }
+
+  void OnMove(InputValue value)
+  {
+    movement = value.Get<Vector2>();
+  }
+}
+```
+
+## Sammanfattning av hur det egentligen funkar
 
 **Sammanfattning:**
 
@@ -62,7 +124,7 @@ Används för att läsa av en InputActions värde. Datatypen anges mellan <>. Om
 
 ### Actions
 
-Varje InputAction har tre [delegatvariabler](https://app.gitbook.com/s/-MHmNgpRz-b16wpwGwZI-887967055/grundlaggande/delegates) av typen [`Action`](https://krank23.gitbook.io/csharp-ref/grundlaeggande/delegates#h.p\_qt3arehin8yt)`<InputAction.CallbackContext>`. Delegaterna heter **started**, **canceled** och **performed**.
+Varje InputAction har tre [delegatvariabler](https://app.gitbook.com/s/-MHmNgpRz-b16wpwGwZI-887967055/grundlaggande/delegates) av typen [`Action`](https://krank23.gitbook.io/csharp-ref/grundlaeggande/delegates#h.p_qt3arehin8yt)`<InputAction.CallbackContext>`. Delegaterna heter **started**, **canceled** och **performed**.
 
 **Started** anropas normalt sett när input påbörjas och **canceled** när input avslutas, så de är lätta att använda för att koppla kod till när en knapp till exempel trycks ner (started) eller släpps upp (canceled). **Performed** är mer komplicerad och när den anropas beror på vilken sorts InputAction det rör sig om (Value eler Button t.ex).
 
@@ -140,58 +202,4 @@ Metoden FindAction tar emot namnet på en InputAction som parameter och returner
   }
 ```
 
-## Player Input
-
-PlayerInput är en komponent för att enkelt knyta ihop en InputAction Asset med kod som t.ex. flyttar på spelarkaraktären.
-
-Om ingen Input Action Asset är vald, finns en knapp för att skapa en. Den som då skapas har tre Actions redan inlagda – Move, Look och Fire. Man kan enkelt lägga till flera, eller ta bort de man inte behöver, men det är i varje fall en ganska bra grund att utgå från.
-
-<figure><img src="../../.gitbook/assets/image (3) (1) (1).png" alt=""><figcaption></figcaption></figure>
-
-**Default Scheme** och **Default Map** är det control scheme och den action map som används som standard. Ofta behöver man inte ändra på dem alls.
-
-**Behavior** är det sätt Player Input-komponenten använder för att kommunicera med andra scripts. Send Messages är antagligen det enklaste.
-
-### Send Messages
-
-Om en scriptkomponent på samma spelobjekt som Player Input har metoder som är döpta på rätt sätt, så kommer de metoderna att anropas när spelaren trycker på knappar eller drar i analoga spakar. I en normal Input Action Asset finns till exempel en Action som heter Move. När spelaren trycker på, eller släpper upp, någon av knapparna eller spakarna som är knuten till denna Action, så körs OnMove-metoden om den finns.
-
-```csharp
-public class AvatarController : MonoBehaviour
-{
-  void OnMove()
-  {
-    print("Moving!");
-  }
-}
-```
-
-### Läsa av input-värden
-
-För att läsa av exakt vilket värde en knapp eller spak har, till exempel för förflyttning, så kan man lägga till en **InputValue**-parameter till de metoder som anropas av Send Message-systemet.
-
-Från ett InputValue-objekt kan man sedan få ut Vector2 eller float eller bool, beroende på vilken typ av data som skickas av motsvarande Action. Move har ofta en Vector2 som Action Type, till exempel.&#x20;
-
-```csharp
-using UnityEngine;
-using UnityEngine.InputSystem;
-
-public class AvatarController : MonoBehaviour
-{
-
-  [SerializeField]
-  float speed = 2;
-
-  Vector2 movement = new Vector2();
-
-  void Update()
-  {
-    transform.Translate(movement * speed * Time.deltaTime);
-  }
-
-  void OnMove(InputValue value)
-  {
-    movement = value.Get<Vector2>();
-  }
-}
-```
+##

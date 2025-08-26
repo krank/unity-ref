@@ -21,7 +21,7 @@
 * [Debug och gizmos](grundfunktioner/debug-och-gizmos.md)
 * [Datatyper och synlighet](grundfunktioner/datatyper-och-synlighet.md)
 * [Input](grundfunktioner/input/README.md)
-  * [Action-based Input System](grundfunktioner/input/action-based-input-system.md)
+  * [Unity Input System](grundfunktioner/input/unity-input-system.md)
 * [Flytta och rotera](grundfunktioner/flytta-och-rotera.md)
 * [Kollisioner](grundfunktioner/kollisioner.md)
 * [Skapa och förstör](grundfunktioner/skapa-och-foerstoer.md)

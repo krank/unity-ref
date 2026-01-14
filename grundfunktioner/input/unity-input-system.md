@@ -107,7 +107,7 @@ Innan en InputAction börjar fungera måste dess Enable()-metod först anropas.
 
 I Inspectorn lägger man sedan till nya **bindings** med plus-knappen. Man bestämmer vilken typ av **värde** InputActionen ska ge ifrån sig genom att klicka på kugghjulet.
 
-![En InputAction med en Up/Down/Left/right composite-binding som döpts till WASD](<../../.gitbook/assets/image (2) (1) (1) (1).png>)
+![En InputAction med en Up/Down/Left/right composite-binding som döpts till WASD](<../../.gitbook/assets/image (2) (1) (1) (1) (1).png>)
 
 ### ReadValue<>
 
@@ -124,7 +124,7 @@ Används för att läsa av en InputActions värde. Datatypen anges mellan <>. Om
 
 ### Actions
 
-Varje InputAction har tre [delegatvariabler](https://app.gitbook.com/s/-MHmNgpRz-b16wpwGwZI-887967055/grundlaggande/delegates) av typen [`Action`](https://krank23.gitbook.io/csharp-ref/grundlaeggande/delegates#h.p_qt3arehin8yt)`<InputAction.CallbackContext>`. Delegaterna heter **started**, **canceled** och **performed**.
+Varje InputAction har tre [delegatvariabler](/broken/spaces/-MHmNgpRz-b16wpwGwZI-887967055/pages/-MHzpdfgJmvzXgoB8QQf) av typen [`Action`](https://krank23.gitbook.io/csharp-ref/grundlaeggande/delegates#h.p_qt3arehin8yt)`<InputAction.CallbackContext>`. Delegaterna heter **started**, **canceled** och **performed**.
 
 **Started** anropas normalt sett när input påbörjas och **canceled** när input avslutas, så de är lätta att använda för att koppla kod till när en knapp till exempel trycks ner (started) eller släpps upp (canceled). **Performed** är mer komplicerad och när den anropas beror på vilken sorts InputAction det rör sig om (Value eler Button t.ex).
 

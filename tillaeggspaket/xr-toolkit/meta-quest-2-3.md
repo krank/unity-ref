@@ -14,7 +14,7 @@ Oculus Link kan användas för att testköra VR-grejer direkt i headsetet utan a
 
 ### Förberedelser
 
-* Ladda ner och installera [Meta Quest Link](https://www.oculus.com/download\_app/?id=1582076955407037)-appen. (kräver c:a 400mb)
+* Ladda ner och installera [Meta Quest Link](https://www.oculus.com/download_app/?id=1582076955407037)-appen. (kräver c:a 400mb)
   * Starta appen, gå igenom dess start-procedur.
   * Inklusive att skapa eller logga in på ett Meta-konto.
 * Unity
@@ -72,7 +72,7 @@ Se till så att du lagt till XR Plugin Management-paketet i [Package Manager](..
 
 Gå till Edit -> Project Settings. Klicka på **XR Plugin Management**. Klicka på Android-fliken (den till höger) och kryssa i Oculus.
 
-![](<../../.gitbook/assets/image (4) (1) (1).png>)
+![](<../../.gitbook/assets/image (4) (1) (1) (1).png>)
 
 Gå till **Player**, även här Android-fliken, och gå ner till och expandera rubriken **Other Settings**.
 
@@ -80,7 +80,7 @@ Gå till **Player**, även här Android-fliken, och gå ner till och expandera r
 
 Gå ner till underrubriken **Identification** och dubbelkolla så att **Minimum API Level** är API Level 23 (Android 6.0).
 
-![](<../../.gitbook/assets/image (3) (1) (1) (1).png>)
+![](<../../.gitbook/assets/image (3) (1) (1) (1) (1).png>)
 
 Nu är projektet redo att deployas och köras på en Quest 2.
 

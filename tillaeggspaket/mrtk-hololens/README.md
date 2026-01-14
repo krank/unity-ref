@@ -6,7 +6,7 @@ Här finns färdiga projekt att utgå från, med all setup redan fixad. Välj pr
 
 **Hololens 2:**
 
-* [MRTK3\_BASE\_HL2\_2021](https://github.com/mikael-bergstrom-ntisthlm/MRTK3\_BASE\_HL2\_2021) (MRTK 3, Unity 2021.3.26)
+* [MRTK3\_BASE\_HL2\_2021](https://github.com/mikael-bergstrom-ntisthlm/MRTK3_BASE_HL2_2021) (MRTK 3, Unity 2021.3.26)
 
 ## Manuell setup
 
@@ -37,7 +37,7 @@ Gå till Unity, och vänta på att de nya paketen ska laddas in. Unity kommer at
 
 Unity kommer att fråga ifall du vill uppdatera dina XR InteractionLayer Masks. Välj **No thanks**.
 
-<figure><img src="../../.gitbook/assets/image (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 ### Gitignore
 
@@ -79,7 +79,7 @@ Under **OpenXR**, under "Enabled Interaction Profiles", lägg till "Eye Gaze Int
 
 Sök i Assets efter prefaben **MRTK XR Rig**. Om du inte hittar den, se till så att din sökning är i **Packages**, inte i Assets. Lägg till en instans av den i scenen.
 
-<figure><img src="../../.gitbook/assets/image (3) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (3) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 Sök också efter **MRTKInputSimulator**. Lägg till en instans av den också.
 

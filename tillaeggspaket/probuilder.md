@@ -4,11 +4,18 @@ ProBuilder gör att man kan bygga enkel 3D-geometri snabbt direkt i Unity-editor
 
 ## Komma igång
 
-* Använd [Package Manager](../andra-funktioner/package-manager.md) för att lägga till **ProBuilder** från Unity Registry.
-* Skapa en ny **ProBuilder Cube**, eller lägg till en ProBuilder MeshFilter-komponent till ett existerande projekt.
-* Klicka på **Open ProBuilder** i ProBuilder MeshFilter-komponenten.
+* **Installera:** Använd [Package Manager](../andra-funktioner/package-manager.md) för att lägga till **ProBuilder** från Unity Registry.
+*   **Skapa nytt ProBuilder-objekt:**
 
-## Grundläggande manipulering
+    * Högerklicka i Hierarchy-fönstret och välj ProBuilder och den typ av objekt du vill ha
+    * Använd Create Object-menyn
+
+    <figure><img src="../.gitbook/assets/image (3).png" alt=""><figcaption></figcaption></figure>
+* **Redigera:** Byt till ProBuilder-läget i editorn
+
+<figure><img src="../.gitbook/assets/image.png" alt=""><figcaption></figcaption></figure>
+
+## Grundläggande redigering
 
 ProBuilder har fyra grundläggande redigeringslägen – object, vertex, edge och face.
 
@@ -23,19 +30,15 @@ Beroende på vilket läge man är i, så är det olika saker som markeras när m
 
 Grundtanken här är alltså att ett objekt egentligen består av ett antal punkter i 3d-rymden. Punkterna är ihopkopplade med linjer – "kanter" – och mellan linjerna uppstår ytor – "sidor".
 
-## Andra verktyg
+### Extrude/inset
 
-ProBuilder innehåller också en stor verktygslåda med mer avancerade verktyg för att ändra på och skapa nya 3d-former. Vilka verktyg som syns beror på vilket läge ProBuilder är i. Några exempel nedan:
+Håll nere Shift när du flyttar eller ändrar storlek på en face.
 
-### New shape (Alla lägen)
+### Actions
 
-Skapar en ny 3d-form. Klocka på plus-knappen för att få fram en ny ruta där man kan välja mellan olika förbestämda former, t.ex. kub, cylinder, trappa etc.
+Genom att _högerklicka_ när du har något markerat får du se vilka actions som finns tillgängliga för den markeringen – till exempel **bevel**.
 
-### Export (Alla lägen)
+## Export
 
-Gör att man kan spara geometrin man skapat i ett format som 3d-program som t.ex. Böender kan läsa. Därmed kan man börja med att skapa en enkel version av en level i Unity, och sedan skapa snyggare och mer detaljerad eller stiliserad grafik till den i ett 3d-program med Unitys grundgeometri som bas.
-
-### Extrude face (Face-läget)
-
-"Drar ut" den markerade ytan och skapar ny geometri av den.
+I menyn Tools→ProBuilder→Export finns lite olika sätt att spara geometrin man skapat i ett format som 3d-program som t.ex. Blender kan läsa. Därmed kan man börja med att skapa en enkel version av en level i Unity, och sedan skapa snyggare och mer detaljerad eller stiliserad grafik till den i ett 3d-program med Unitys grundgeometri som bas.
 

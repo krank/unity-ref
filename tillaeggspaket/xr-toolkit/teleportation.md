@@ -20,4 +20,8 @@ De har ett antal viktiga inställningar gemensamma:
 
 * **Interaction Layer Mask:** För att skilja teleportation från andra typer av interaktion kan det vara praktiskt att ge teleportations-mål ett eget Interaction Layer och se till så att de enbart finns på detta lager. **Om du använder den färdiga prefaben för din XR Rig så utgår dess XR controllers från att lager 31 är teleportationslagret.**
 * **Custom Reticle:** Ett objekt som skapas när spelaren markerar objektet och placeras där hen planeras dyka upp efter teleportationen.
-* **Teleportation Configuration** är en liten undermeny – den viktigaste här är nog Teleport Trigger, som är den händelse som får teleportationen att utföras. Här kan man bara välja mellan Select (greppknapp) och Activate (avtryckare).
+* **Teleportation Configuration** är en liten undermeny – den viktigaste här är nog Teleport Trigger, som är den händelse som får teleportationen att utföras.
+  * **On Select Entered** – så snart man viftar med analogspaken
+  * **On Select Exited** – när man släpper analogspaken efter att ha pekat
+  * **On Activated** – när man trycker på triggern medan man pekar med analogspaken
+  * **On Deactivated** – när man först tryckt, sedan släppt upp triggern medan man pekar med analogskapen

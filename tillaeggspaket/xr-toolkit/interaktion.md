@@ -20,7 +20,7 @@ _Exempel: Man vill kunna trycka på en knapp med sin VR-handkontroll. Knappen be
 
 ### Interaction layer mask
 
-Oavsett om det gäller ray interaction eller direct interaction kan **interaction layers** användas för att bestämma vilka objekt som ska kunna interageras med. Interaction layers fungrar ungefär som vanliga [lager](../../grundlaeggande-koncept/lager-och-taggar.md).&#x20;
+Oavsett om det gäller ray interaction eller direct interaction kan **interaction layers** användas för att bestämma vilka objekt som ska kunna interageras med. Interaction layers fungerar ungefär som vanliga [lager](../../grundlaeggande-koncept/lager-och-taggar.md).&#x20;
 
 Både XR Ray Interactor och XR Direct Interactor-komponenterna har en **Layer Interaction Mask**-variabel.
 
@@ -92,7 +92,7 @@ För att göra så att ett objekt kan interageras med, behöver det en Interacta
 
 <table><thead><tr><th width="194">Komponent</th><th>Beskrivning</th></tr></thead><tbody><tr><td>XR Grab Interactable</td><td>Objekt som kan plockas upp genom att man trycker på Grab-knappen</td></tr><tr><td>XR Simple Interactable</td><td>Enklast möjliga: objektet kan interageras med men saknar inbyggd funktionalitet.</td></tr><tr><td>XR Socket Interactable</td><td>Objekt som andra objekt kan sättas fast på. En mer detaljerad genomgång finns t.ex. <a href="https://www.youtube.com/watch?v=rRNvq09Itdw">här</a>.</td></tr></tbody></table>
 
-Objektet behöver också en collider av något slag, och antagligen en RigidBody. Fysik-systemet används för att avgöra om objektet kolliderar med en VR-handkontroll eller med en stråle från ray interaction.
+Objektet behöver också en **collider** av något slag, och antagligen en **RigidBody**. Fysik-systemet används för att avgöra om objektet kolliderar med en VR-handkontroll eller med en stråle från ray interaction.
 
 ### Reagera visuellt
 
@@ -145,6 +145,13 @@ public class CubeController : MonoBehaviour
 
 Om man vill att något ska hända direkt när spelaren pekar sin controller, med [ray interactor](interaktion.md#ray-interaction), mot ett föremål och trycker på avtryckaren så kan man kombinera tekniker så här:
 
+* **EnemyController** läggs på objektet som ska kunna påverkas – skadas, i det här fallet.
+* **GunController**, läggs på Left Controller och Right Controller.
+
+Det GunController gör är att först hitta referenser till ActionBasedController (som sköter input-delen) och XRRayInteractor (som sköter kollen av vilka objekt man pekar på).
+
+När spelaren sedan trycker på Activate-knappen (avtryckaren) så körs metoden Fire, som går igenom alla objekt som XRRayInteractorn känner av, och ifall de har en EnemyController-komponent så körs dess Damage-metod.
+
 {% code title="EnemyController" %}
 ```csharp
 public class EnemyController : MonoBehaviour
@@ -156,14 +163,6 @@ public class EnemyController : MonoBehaviour
 }
 ```
 {% endcode %}
-
-EnemyController läggs på objektet som ska kunna påverkas – skadas, i det här fallet.
-
-GunController, nedan, läggs på Left Controller och Right Controller.
-
-Det GunController gör är att först hitta referenser till ActionBasedController (som sköter input-delen) och XRRayInteractor (som sköter kollen av vilka objekt man pekar på).
-
-När spelaren sedan trycker på Activate-knappen (avtryckaren) så körs metoden Fire, som går igenom alla objekt som XRRayInteractorn känner av, och ifall de har en EnemyController-komponent så körs dess Damage-metod.
 
 {% code title="GunController.cs" %}
 ```csharp

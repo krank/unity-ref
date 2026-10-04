@@ -14,17 +14,19 @@ Oculus Link kan användas för att testköra VR-grejer direkt i headsetet utan a
 
 ### Förberedelser
 
-* Ladda ner och installera [Meta Quest Link](https://www.oculus.com/download_app/?id=1582076955407037)-appen. (kräver c:a 400mb)
+* Ladda ner och installera [Meta Horizon Link](https://www.oculus.com/download_app/?id=1582076955407037)-appen. (kräver c:a 400mb)
   * Starta appen, gå igenom dess start-procedur.
   * Inklusive att skapa eller logga in på ett Meta-konto.
 * Unity
-  * Se till så att du lagt till XR Plugin Management-paketet i [Package Manager](../../andra-funktioner/package-manager.md).
-  * I Project Settings, gå till XR Plugin Management, kryssa i Oculus under PC-fliken.
+  * [Package Manager](../../andra-funktioner/package-manager.md): Se till så följande är installerade:
+    * **XR Plugin Manager**
+    * **Unity OpenXR Meta** (om du tänkt jobba med Quest 2/3)
+  * Project Settings:
+    * **XR Plugin Management**, kryssa i Oculus under PC-fliken.
 
 ### Kör
 
-* Skapa ett VR-projekt.
-* Ta bort XR Device Simulator ur scenen, eller stäng av den tillfälligt.
+* [Skapa ett VR-projekt](./).
 * Koppla in headsetet med USB-kabel.&#x20;
   * Du får nu troligen frågan om du vill aktivera Oculus Link. Svara ja.
   * Om du inte får frågan, gå in i Oculus' snabbmeny (klicka där klockan och ikoner för nätverk etc är) och välj Oculus Link
@@ -34,14 +36,10 @@ Oculus Link kan användas för att testköra VR-grejer direkt i headsetet utan a
 
 ### Förberedelser
 
-{% hint style="danger" %}
-**VIKTIGT:** Om scenen innehåller en [Device Simulator](device-simulator.md) – ta bort den eller deaktivera den! Om den är aktiv i scenen kommer ingenting att fungera när projektet körs i Oculusen.
-{% endhint %}
-
-#### Oculus Quest 2
+#### Quest
 
 * Starta headsetet.
-* Gå till Settings->System->Developer. Aktivera USB Debugging.
+* Gå till **Settings->System->Developer**. Aktivera **USB Debugging**.
 * Koppla in headsetet via USB. Du bör få en dialogruta i headsetet som ber dig bekräfta att du vill ansluta via USB. Klicka "Allow".
 
 #### Unity build tools

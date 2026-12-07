@@ -6,8 +6,8 @@ site_author = "Mikael Bergström"
 
 # copyright = "Copyright &copy; 2026 Your name"
 
-repo_url = "https://github.com/krank/csharp-ref"
-repo_name = "krank/csharp-ref"
+repo_url = "https://github.com/krank/unity-ref"
+repo_name = "krank/unity-ref"
 # edit_uri = "edit/main/docs/"
 
 extra_css = ["stylesheets/extra.css"]

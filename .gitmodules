@@ -1,0 +1,3 @@
+[submodule "gitbook2mkdocs"]
+	path = gitbook2mkdocs
+	url = https://github.com/krank/gitbook2mkdocs
